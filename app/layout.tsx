@@ -1,15 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono, Barlow_Condensed } from "next/font/google";
 import { site, identityStructuredData, serializeStructuredData } from "@/data/site";
+import "./fonts.css";
 import "./globals.css";
-
-// Three voices: Space Grotesk 500/600 (all display type: h1-h3, tiles, stats, wordmark),
-// Inter (body), JetBrains Mono (ALL meta: labels, years, tags, stats, nav, footer).
-const grotesk = Space_Grotesk({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-grotesk", display: "swap" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400"], variable: "--font-jetbrains", display: "swap" });
-// A separate display voice leaves the cinematic font tokens unchanged.
-const headline = Barlow_Condensed({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-headline", display: "swap" });
 
 const SITE = site.url;
 const TITLE = site.title;
@@ -68,7 +60,7 @@ const BOOT_SCRIPT =
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${grotesk.variable} ${inter.variable} ${jetbrains.variable} ${headline.variable}`}>
+    <html lang="en" suppressHydrationWarning>
       <body className="font-sans antialiased">
         <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
         {children}
