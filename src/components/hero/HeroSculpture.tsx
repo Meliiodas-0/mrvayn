@@ -129,7 +129,7 @@ export function HeroSculpture() {
       maxScroll = Math.max(1, document.documentElement.scrollHeight - viewportHeight);
       heroHeight = Math.max(1, hero.offsetHeight);
       const chapters = element.clientWidth < 640
-        ? ["work", "antarya", "multiplayer-tba", "about", "skills", "journey"]
+        ? ["work", "cricket-broadcast", "multiplayer-tba", "about", "skills", "journey"]
         : ["work", "about", "impact", "showreel", "skills", "journey"];
       anchors = chapters.map(id => {
         const section = document.getElementById(id);

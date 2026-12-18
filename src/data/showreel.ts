@@ -13,12 +13,11 @@ export interface ReelFrame {
 // Preview stills pulled from each project's showcase video / media and baked into
 // /public/showreel/*.webp (viewport-cropped past the OBS/editor chrome + shadow-lifted;
 // see scratchpad extractors). Includes the flagship SAO-X (multiplayer-tba) and MagViz;
-// excludes Grannyspot and Glazer Games. Ordered to alternate dark/bright for rhythm.
+// excludes the Glazer Games website. Current games lead; Antarya closes the reel.
 const REEL: { id: string; tag: string; project?: string }[] = [
-  { id: "antarya", tag: "Unreal Engine 5" },
+  { id: "cricket-broadcast", tag: "Unreal Engine · Cricket" },
   { id: "multiplayer-tba", tag: "UE5 · MMORPG" },
   { id: "magviz", tag: "UE5 · Archviz" },
-  { id: "cricket-broadcast", tag: "Unreal Engine · Cricket" },
   { id: "cgi-teaser", tag: "UE5 Cinematics" },
   { id: "env-design-2", tag: "Environment Art" },
   { id: "unreal-horror", tag: "UE5 · Horror" },
@@ -28,6 +27,7 @@ const REEL: { id: string; tag: string; project?: string }[] = [
   { id: "env-design", tag: "Environment Art", project: "env-design-2" },
   { id: "techademy", tag: "Game Jam" },
   { id: "sasta-minecraft", tag: "Voxel Sandbox" },
+  { id: "antarya", tag: "Past studio work" },
 ];
 
 export const reelFrames: ReelFrame[] = REEL.map(({ id, tag, project }) => {

@@ -436,7 +436,6 @@ html { color-scheme: dark; }
 .selected-print { scroll-margin-top: 110px; min-width: 0; }
 .selected-print-antarya { grid-column: span 7; }
 .selected-print-weave-runtime, .selected-print-studio-relay { grid-column: span 6; width: 100%; max-width: 960px; justify-self: center; }
-.selected-print-multiplayer-tba { grid-column: span 5; padding-top: 150px; }
 .print-heading { margin-bottom: 22px; }
 .print-heading h3 { font-family: var(--font-headline), sans-serif; font-size: clamp(58px, 6.5vw, 96px); font-weight: 500; line-height: .98; letter-spacing: -.015em; }
 .print-heading .project-role { margin-top: 14px; }
@@ -446,10 +445,10 @@ html { color-scheme: dark; }
 .print-image-button:hover .image-open { transform: rotate(45deg); }
 .print-notes { margin-top: 22px; }
 .project-tools { color: rgb(var(--volt)); font-size: 11px; line-height: 1.8; margin-top: 16px; }
-.selected-print-magviz { grid-column: span 12; display: grid; grid-template-columns: 1.45fr 1fr; gap: 0 7%; align-items: start; }
-.selected-print-magviz .print-heading { grid-column: 2; grid-row: 1; }
-.selected-print-magviz .print-media { grid-column: 1; grid-row: 1 / 3; }
-.selected-print-magviz .print-notes { grid-column: 2; grid-row: 2; margin-top: 0; }
+.selected-print-magviz, .selected-print-multiplayer-tba { grid-column: span 12; display: grid; grid-template-columns: 1.45fr 1fr; gap: 0 7%; align-items: start; }
+:is(.selected-print-magviz, .selected-print-multiplayer-tba) .print-heading { grid-column: 2; grid-row: 1; }
+:is(.selected-print-magviz, .selected-print-multiplayer-tba) .print-media { grid-column: 1; grid-row: 1 / 3; }
+:is(.selected-print-magviz, .selected-print-multiplayer-tba) .print-notes { grid-column: 2; grid-row: 2; margin-top: 0; }
 .selected-print-cricket-broadcast { grid-column: span 12; display: grid; grid-template-columns: 1fr 1fr; gap: 0 7%; align-items: start; border-top: 1px solid rgb(var(--steel)); padding-top: 48px; }
 .selected-print-cricket-broadcast .print-heading { grid-column: 1; grid-row: 1; }
 .selected-print-cricket-broadcast .print-heading h3 { font-size: clamp(40px, 4.2vw, 60px); max-width: 14ch; }
@@ -615,11 +614,10 @@ html[data-hero-loading="1"] .sculpture-stage[data-renderer="pending"] .sculpture
   .work-intro { font-size: var(--wide-body); margin-bottom: clamp(70px, 4vw, 140px); }
   .selected-spreads { column-gap: 5%; row-gap: clamp(110px, 6vw, 220px); }
   .selected-print { scroll-margin-top: 150px; }
-  .selected-print-multiplayer-tba { padding-top: clamp(150px, 9vw, 300px); }
   .print-heading h3 { font-size: clamp(96px, 5.5vw, 176px); }
   .selected-print-cricket-broadcast .print-heading h3 { font-size: clamp(60px, 3.5vw, 120px); }
-  .selected-print-magviz { grid-template-columns: 1.55fr 1fr; column-gap: 6%; }
-  .selected-print-magviz, .selected-print-cricket-broadcast { grid-template-rows: auto 1fr; }
+  .selected-print-magviz, .selected-print-multiplayer-tba { grid-template-columns: 1.55fr 1fr; column-gap: 6%; }
+  .selected-print-magviz, .selected-print-cricket-broadcast, .selected-print-multiplayer-tba { grid-template-rows: auto 1fr; }
   .project-summary, .about-copy, .workshop-summary, .career-summary,
   .skill-row p, .contact-body { font-size: var(--wide-body); max-width: 62ch; }
   .project-category, .project-role, .project-tools, .media-caption,
@@ -644,11 +642,10 @@ html[data-hero-loading="1"] .sculpture-stage[data-renderer="pending"] .sculpture
 }
 @media (max-width: 1023.98px) {
   .selected-spreads { column-gap: 5%; }
-  .selected-print-multiplayer-tba { padding-top: 150px; }
-  .selected-print-magviz { grid-template-columns: 1fr 1fr; gap: 0 5%; }
-  .selected-print-magviz .print-media { grid-column: 1 / -1; grid-row: 2; }
-  .selected-print-magviz .print-heading { grid-column: 1 / -1; grid-row: 1; }
-  .selected-print-magviz .print-notes { grid-column: 1 / -1; grid-row: 3; margin-top: 22px; }
+  .selected-print-magviz, .selected-print-multiplayer-tba { grid-template-columns: 1fr 1fr; gap: 0 5%; }
+  :is(.selected-print-magviz, .selected-print-multiplayer-tba) .print-media { grid-column: 1 / -1; grid-row: 2; }
+  :is(.selected-print-magviz, .selected-print-multiplayer-tba) .print-heading { grid-column: 1 / -1; grid-row: 1; }
+  :is(.selected-print-magviz, .selected-print-multiplayer-tba) .print-notes { grid-column: 1 / -1; grid-row: 3; margin-top: 22px; }
   .workshop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 45px 30px; }
 }
 @media (max-width: 639.98px) {

@@ -114,23 +114,23 @@ export const projects: Project[] = [
     id: "antarya",
     seoDescription: "Aayush (MrVayn)'s Unreal Engine gameplay architecture for Antarya at Magadha Studios: modular systems, multiplayer foundations and Niagara VFX.",
     title: "Antarya",
-    role: "CTO, Magadha Studios",
-    year: "2024-Present",
+    role: "Co-founder and former CTO, Magadha Studios",
+    year: "2025",
     summary:
-      "Gameplay architecture and real-time production for Magadha Studios' flagship title. I lead core technology and a modular UE5 framework that lets the team build and iterate together.",
+      "At Magadha Studios, I led gameplay engineering for Antarya and built a modular Unreal Engine framework so the team could iterate without rewriting core systems.",
     tech: ["Unreal Engine 5", "Gameplay Framework", "Multiplayer", "Niagara VFX"],
     links: [{ label: "Studio", href: "https://magadhastudios.com/category" }],
-    badge: "IN DEV",
+    badge: "PAST STUDIO WORK",
     featured: true,
     shipped: false,
     media: "/projects/antarya.webp", // owner's in-engine screenshot (shadow-lifted + sharpened)
     selection: {
-      category: "Studio game development",
+      category: "Past studio work",
       previewLabel: "Explore the project",
       caption: "In-engine capture from Antarya. Gameplay systems, multiplayer foundations and Niagara VFX, built at Magadha Studios.",
       posterAlt: "Antarya gameplay, a trident-wielding character inside a stone temple",
       facts: [
-        { value: "CTO", label: "My role" },
+        { value: "CTO", label: "Role at the time" },
         { value: "20-person", label: "Studio team" },
         { value: "IGDC 2025", label: "Public showcase" },
       ],
@@ -140,7 +140,7 @@ export const projects: Project[] = [
     approach:
       "As CTO I built a reusable, data-driven gameplay framework in Unreal Engine 5: modular systems, designer-tunable data assets, and a multiplayer-ready architecture, so features slot in without touching the core.",
     result:
-      "The framework powered Antarya's showcase at IGDC 2025; a playable demo is in progress.",
+      "The framework powered Antarya's public showcase at IGDC 2025.",
   },
   {
     id: "ue-mcp",
@@ -281,27 +281,6 @@ export const projects: Project[] = [
   { id: "cgi-teaser", title: "CGI Animated Teaser", role: "VFX / CGI", year: "2023", summary: "A cinematic CGI teaser produced in UE5.", tech: ["UE5 Cinematics", "Sequencer", "VFX"], archive: true, links: [{ label: "View", href: "https://drive.google.com/drive/folders/1D7sYdJ2a0RIfLjLvWnXD1F4m0ldMqFJW?usp=drive_link" }] },
   { id: "glazer-site", title: "Glazer Games Website", role: "Web Developer", year: "2023", summary: "Production website for Glazer Games.", tech: ["Web", "Frontend"], archive: true, links: [{ label: "Visit", href: "https://www.glazer.games" }], media: "/projects/glazer-site.webp" },
   {
-    id: "grannyspot",
-    seoDescription: "Grannyspot, a full-stack e-commerce build by Aayush (MrVayn), with Next.js, product catalog, Razorpay checkout and a role-secured admin panel.",
-    title: "Grannyspot",
-    role: "Full-stack, Solo build",
-    year: "2025",
-    summary:
-      "Live e-commerce store for a handmade-pickle brand: product catalog, cart, user auth, Razorpay checkout, and an admin panel secured by server-side RBAC.",
-    tech: ["Next.js 14", "TypeScript", "Tailwind CSS", "Prisma", "Supabase", "PostgreSQL", "Razorpay"],
-    links: [{ label: "Visit", href: "https://grannyspot.com" }],
-    badge: "LIVE",
-    shipped: true,
-    media: "/projects/grannyspot.webp", // product card built from the store's own thecha shot
-    // TODO(MrVayn): confirm grannyspot.com is publicly live before sharing widely.
-    problem:
-      "A handmade-pickle brand needed a real storefront (catalog, secure checkout, and an admin panel), not a template.",
-    approach:
-      "A solo full-stack build: Next.js 14 + TypeScript + Tailwind, Prisma over Supabase (Postgres + Auth), Razorpay checkout, and server-side role-based access control for the admin panel; a responsive, WCAG-AA-conscious design system deployed on Vercel.",
-    result:
-      "A live store with catalog, cart, user auth, payments, and a secured admin panel.",
-  },
-  {
     id: "couragely",
     seoDescription: "Couragely, a solo Roblox horror game by Aayush (MrVayn), built in seven days with Luau and refined through live-ops tuning.",
     title: "Couragely",
@@ -343,7 +322,7 @@ export const projects: Project[] = [
   },
 ];
 
-const selectedOrder = ["antarya", "multiplayer-tba", "magviz", "cricket-broadcast", "weave-runtime", "studio-relay"];
+const selectedOrder = ["cricket-broadcast", "multiplayer-tba", "magviz", "weave-runtime", "studio-relay", "antarya"];
 export const featuredProjects = projects.filter((p) => p.featured).sort((a, b) => {
   const rank = (id: string) => selectedOrder.includes(id) ? selectedOrder.indexOf(id) : selectedOrder.length;
   return rank(a.id) - rank(b.id);

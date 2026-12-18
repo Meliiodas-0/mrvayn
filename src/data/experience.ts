@@ -10,11 +10,11 @@ export interface TimelineEntry {
 
 export const experience: TimelineEntry[] = [
   {
-    year: "2024-Present",
-    title: "CTO",
+    year: "Joined 2024",
+    title: "Co-founder and former CTO",
     org: "Magadha Studios",
     summary:
-      "Leading core tech and the production pipeline. Built a reusable, data-driven gameplay framework for rapid iteration and scale; showcased Antarya at IGDC 2025.",
+      "Led core engineering and the production pipeline. Built a reusable, data-driven gameplay framework and showcased Antarya at IGDC 2025.",
     kind: "work",
   },
   {

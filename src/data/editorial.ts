@@ -13,7 +13,7 @@ export const editorial = {
   archiveTitle: "Earlier experiments",
   aboutTitle: "The person behind the systems",
   aboutLead: "I care about the moment a system stops feeling like code and starts feeling right.",
-  aboutBody: "I'm Aayush. My work moves between gameplay, real-time visuals and full-stack software. At Magadha Studios, I lead the technology behind Antarya with a 20-person team. Outside the studio, I'm building a playable multiplayer RPG and tools that make production easier.",
+  aboutBody: "I'm Aayush. I work across gameplay, real-time visuals and full-stack software. I'm currently building Boundary, a cricket game, and SAO-X, a playable multiplayer RPG. I co-founded Magadha Studios and previously led engineering for Antarya as CTO.",
   aboutEnd: "Competitive esports taught me to notice the small things: timing, feedback, the reason someone keeps playing. That is still where I start.",
   skillsTitle: "Under the hood",
   impactTitle: "Out in the world",
