@@ -75,9 +75,9 @@ export interface Project {
 }
 
 const saoShowcase = {
-  src: "/projects/saox-showcase-r2.mp4",
-  label: "Watch full showcase",
-  caption: "SAO-X gameplay highlights from the playable build. 35 seconds, no audio.",
+  src: "/projects/saox-drums.mp4",
+  label: "Watch full teaser",
+  caption: "SAO-X combat teaser. A dragon strike in the open field and a dungeon boss fight, captured in the playable build.",
 };
 
 export const projects: Project[] = [
@@ -217,7 +217,7 @@ export const projects: Project[] = [
     fullFilm: saoShowcase,
     selection: {
       category: "Multiplayer action RPG",
-      previewLabel: "Play 35s showcase",
+      previewLabel: "Play 32s teaser",
       caption: saoShowcase.caption,
       posterAlt: "SAO-X gameplay, a staff-wielding character beneath floating rocks and stone arches",
       facts: [

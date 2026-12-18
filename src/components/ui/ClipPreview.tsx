@@ -1,19 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Play } from "lucide-react";
 import { projectUi } from "@/data/projects";
 
 /** On-demand media shared by the selected cards and case studies. No MP4 request
  * before a visitor presses Play. Only one preview can play at a time. */
-export function ClipPreview({ src, poster, title, label = projectUi.playPreview, posterAlt, describedBy, startMuted = true, videoLabel, captions, width = 1280, height = 720 }: {
+export function ClipPreview({ src, poster, title, label = projectUi.playPreview, posterAlt, describedBy, videoLabel, captions, width = 1280, height = 720 }: {
   src: string;
   poster?: string;
   title: string;
   label?: string;
   posterAlt?: string;
   describedBy?: string;
-  startMuted?: boolean;
   videoLabel?: string;
   width?: number;
   height?: number;
@@ -22,6 +22,14 @@ export function ClipPreview({ src, poster, title, label = projectUi.playPreview,
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  function playFromClick() {
+    // Keep playback inside the tap gesture so mobile browsers allow audio.
+    flushSync(() => setPlaying(true));
+    void videoRef.current?.play().catch(() => {
+      // Native controls remain available if the browser blocks playback.
+    });
+  }
 
   useEffect(() => {
     if (!playing || !videoRef.current) return;
@@ -64,8 +72,6 @@ export function ClipPreview({ src, poster, title, label = projectUi.playPreview,
           aria-describedby={describedBy}
           tabIndex={0}
           controls
-          autoPlay
-          muted={startMuted}
           playsInline
           preload="none"
           onPlay={(event) => document.dispatchEvent(new CustomEvent("portfolio:preview-play", { detail: event.currentTarget }))}
@@ -75,7 +81,7 @@ export function ClipPreview({ src, poster, title, label = projectUi.playPreview,
           {captions && <track kind="captions" src={captions.src} srcLang={captions.language} label={captions.label} />}
         </video>
       ) : (
-        <button onClick={() => setPlaying(true)} aria-label={`${label}: ${title}`} className="group relative block h-full w-full">
+        <button onClick={playFromClick} aria-label={`${label}: ${title}`} className="group relative block h-full w-full">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={poster} alt={posterAlt ?? `${title} preview`} width={width} height={height} loading="lazy" className="h-full w-full object-contain" />
           <span className="absolute inset-0 grid place-items-center bg-black/15 transition-colors group-hover:bg-black/5">
