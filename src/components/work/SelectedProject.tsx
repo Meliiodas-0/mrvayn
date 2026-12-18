@@ -18,7 +18,7 @@ export function SelectedProject({ project, onSelect }: { project: Project; onSel
       </header>
       <figure className="print-media" data-solid>
         {project.clip ? (
-          <ClipPreview src={project.clip} poster={project.media} title={project.title} label={details.previewLabel} posterAlt={details.posterAlt} describedBy={`${project.id}-caption`} />
+          <ClipPreview src={project.clip} poster={project.media} title={project.title} label={details.previewLabel} posterAlt={details.posterAlt} describedBy={`${project.id}-caption`} width={project.mediaWidth} height={project.mediaHeight} />
         ) : (
           <ProjectEntryLink project={project} onSelect={onSelect} label={`${details.previewLabel}: ${project.title}`} className="print-image-button">
             {/* eslint-disable-next-line @next/next/no-img-element */}

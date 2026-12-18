@@ -6,7 +6,7 @@ import { projectUi } from "@/data/projects";
 
 /** On-demand media shared by the selected cards and case studies. No MP4 request
  * before a visitor presses Play. Only one preview can play at a time. */
-export function ClipPreview({ src, poster, title, label = projectUi.playPreview, posterAlt, describedBy, startMuted = true, videoLabel, captions }: {
+export function ClipPreview({ src, poster, title, label = projectUi.playPreview, posterAlt, describedBy, startMuted = true, videoLabel, captions, width = 1280, height = 720 }: {
   src: string;
   poster?: string;
   title: string;
@@ -15,6 +15,8 @@ export function ClipPreview({ src, poster, title, label = projectUi.playPreview,
   describedBy?: string;
   startMuted?: boolean;
   videoLabel?: string;
+  width?: number;
+  height?: number;
   captions?: { src: string; label: string; language: string };
 }) {
   const [playing, setPlaying] = useState(false);
@@ -46,11 +48,11 @@ export function ClipPreview({ src, poster, title, label = projectUi.playPreview,
   }, [playing]);
 
   if (failed) {
-    return <div role="status" className="grid aspect-video place-items-center bg-void p-8 text-center text-sm leading-relaxed text-mist">{projectUi.previewUnavailable}</div>;
+    return <div role="status" style={{ aspectRatio: width / height }} className="grid place-items-center bg-void p-8 text-center text-sm leading-relaxed text-mist">{projectUi.previewUnavailable}</div>;
   }
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden bg-void">
+    <div style={{ aspectRatio: width / height }} className="relative w-full overflow-hidden bg-void">
       {playing ? (
         // Silent previews use adjacent descriptions. Full films may provide timed captions.
         // eslint-disable-next-line jsx-a11y/media-has-caption
@@ -75,7 +77,7 @@ export function ClipPreview({ src, poster, title, label = projectUi.playPreview,
       ) : (
         <button onClick={() => setPlaying(true)} aria-label={`${label}: ${title}`} className="group relative block h-full w-full">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={poster} alt={posterAlt ?? `${title} preview`} width={1280} height={720} loading="lazy" className="h-full w-full object-contain" />
+          <img src={poster} alt={posterAlt ?? `${title} preview`} width={width} height={height} loading="lazy" className="h-full w-full object-contain" />
           <span className="absolute inset-0 grid place-items-center bg-black/15 transition-colors group-hover:bg-black/5">
             <span className="grid h-14 w-14 place-items-center rounded-full bg-bone text-void transition-transform group-hover:scale-105 motion-reduce:transform-none sm:h-16 sm:w-16">
               <Play aria-hidden className="ml-1 h-6 w-6 fill-current" />

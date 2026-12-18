@@ -86,7 +86,7 @@ export default function ProjectPage({ params }: Props) {
           {project.media && (
             <figure className="case-media" id={film ? "full-tour" : undefined} data-solid>
               {clip ? (
-                <ClipPreview src={clip} poster={project.media} title={project.title} label={film?.label ?? project.selection?.previewLabel} posterAlt={alt} describedBy={caption ? "case-caption" : undefined} startMuted={!film} videoLabel={film ? `${project.title} full tour` : undefined} captions={film?.captions} />
+                <ClipPreview src={clip} poster={project.media} title={project.title} label={film?.label ?? project.selection?.previewLabel} posterAlt={alt} describedBy={caption ? "case-caption" : undefined} startMuted={!film} videoLabel={film ? `${project.title} full tour` : undefined} captions={film?.captions} width={project.mediaWidth} height={project.mediaHeight} />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={project.media} srcSet={project.mediaSrcSet} sizes="(min-width: 1168px) 1120px, calc(100vw - 48px)" alt={alt} width={project.mediaWidth ?? 1440} height={project.mediaHeight ?? 810} style={{ maxWidth: project.mediaWidth }} fetchPriority="high" />

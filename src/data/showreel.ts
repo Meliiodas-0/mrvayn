@@ -18,7 +18,7 @@ const REEL: { id: string; tag: string; project?: string }[] = [
   { id: "antarya", tag: "Unreal Engine 5" },
   { id: "multiplayer-tba", tag: "UE5 · MMORPG" },
   { id: "magviz", tag: "UE5 · Archviz" },
-  { id: "cricket-broadcast", tag: "UE5 · Camera & Broadcast" },
+  { id: "cricket-broadcast", tag: "Unreal Engine · Cricket" },
   { id: "cgi-teaser", tag: "UE5 Cinematics" },
   { id: "env-design-2", tag: "Environment Art" },
   { id: "unreal-horror", tag: "UE5 · Horror" },
@@ -38,7 +38,7 @@ export const reelFrames: ReelFrame[] = REEL.map(({ id, tag, project }) => {
     title: p.title,
     tag,
     year: p.year,
-    href: p.links[0]?.href ?? "#work",
+    href: id === "cricket-broadcast" ? "/work/cricket-broadcast" : p.links[0]?.href ?? "#work",
     img: (id === "cricket-broadcast" || id === "magviz") && p.media ? p.media : `/showreel/${id}.webp`,
   };
 });
