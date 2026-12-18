@@ -74,6 +74,12 @@ export interface Project {
   result?: string;
 }
 
+const saoShowcase = {
+  src: "/projects/saox-showcase-r2.mp4",
+  label: "Watch full showcase",
+  caption: "SAO-X gameplay highlights from the playable build. 35 seconds, no audio.",
+};
+
 export const projects: Project[] = [
   ...systemsProjects,
   ...archvizStudies,
@@ -117,18 +123,20 @@ export const projects: Project[] = [
     role: "Co-founder and former CTO, Magadha Studios",
     year: "2025",
     summary:
-      "At Magadha Studios, I led gameplay engineering for Antarya and built a modular Unreal Engine framework so the team could iterate without rewriting core systems.",
+      "I led gameplay engineering for Antarya at Magadha Studios, an AA game studio. I built the Unreal Engine framework behind our IGDC 2025 demo.",
+    media: "/projects/antarya.webp",
+    mediaWidth: 1152,
+    mediaHeight: 648,
     tech: ["Unreal Engine 5", "Gameplay Framework", "Multiplayer", "Niagara VFX"],
     links: [{ label: "Studio", href: "https://magadhastudios.com/category" }],
     badge: "PAST STUDIO WORK",
     featured: true,
     shipped: false,
-    media: "/projects/antarya.webp", // owner's in-engine screenshot (shadow-lifted + sharpened)
     selection: {
       category: "Past studio work",
       previewLabel: "Explore the project",
-      caption: "In-engine capture from Antarya. Gameplay systems, multiplayer foundations and Niagara VFX, built at Magadha Studios.",
-      posterAlt: "Antarya gameplay, a trident-wielding character inside a stone temple",
+      caption: "In-engine still from Antarya. I can’t share gameplay footage publicly due to an NDA.",
+      posterAlt: "A trident-wielding character inside a stone temple in Antarya",
       facts: [
         { value: "CTO", label: "Role at the time" },
         { value: "20-person", label: "Studio team" },
@@ -200,16 +208,17 @@ export const projects: Project[] = [
     summary:
       "A playable multiplayer action RPG, built from combat to persistence. GAS abilities, player trading, inventory and PvP share a dedicated backend, while an Awakening Diagnosis assigns a race based on how you play.",
     tech: ["Unreal Engine 5.8", "C++", "GAS", "Dedicated Server", "Docker", "PostgreSQL", "Redis", "NATS", "JWT Auth"],
-    links: [{ label: "Watch full video", href: "https://drive.google.com/file/d/1JZbLI4k2nWNDb9mieb6ihhG_NjEabZCy/view?usp=drive_link" }],
+    links: [],
     badge: "PLAYABLE",
     featured: true,
     shipped: false,
     media: "/projects/saox-hero.webp", // hero still: staff stance in the town hub, arches + floating rocks (owner-picked shot)
-    clip: "/projects/saox-town.mp4", // ~10s continuous townhall walk: village road, plaza, arch colonnade (no dungeon)
+    clip: saoShowcase.src,
+    fullFilm: saoShowcase,
     selection: {
       category: "Multiplayer action RPG",
-      previewLabel: "Play 10s preview",
-      caption: "A continuous walk through the town hub, from village road to plaza and arch colonnade. Open the full video for the wider gameplay showcase.",
+      previewLabel: "Play 35s showcase",
+      caption: saoShowcase.caption,
       posterAlt: "SAO-X gameplay, a staff-wielding character beneath floating rocks and stone arches",
       facts: [
         { value: "GAS", label: "Combat foundation" },

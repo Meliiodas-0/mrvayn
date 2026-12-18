@@ -1,4 +1,4 @@
-import { projects } from "./projects";
+import { projectPath, projects } from "./projects";
 
 export interface ReelFrame {
   id: string;
@@ -13,7 +13,7 @@ export interface ReelFrame {
 // Preview stills pulled from each project's showcase video / media and baked into
 // /public/showreel/*.webp (viewport-cropped past the OBS/editor chrome + shadow-lifted;
 // see scratchpad extractors). Includes the flagship SAO-X (multiplayer-tba) and MagViz;
-// excludes the Glazer Games website. Current games lead; Antarya closes the reel.
+// only include projects with publicly shareable captures.
 const REEL: { id: string; tag: string; project?: string }[] = [
   { id: "cricket-broadcast", tag: "Unreal Engine · Cricket" },
   { id: "multiplayer-tba", tag: "UE5 · MMORPG" },
@@ -27,7 +27,6 @@ const REEL: { id: string; tag: string; project?: string }[] = [
   { id: "env-design", tag: "Environment Art", project: "env-design-2" },
   { id: "techademy", tag: "Game Jam" },
   { id: "sasta-minecraft", tag: "Voxel Sandbox" },
-  { id: "antarya", tag: "Past studio work" },
 ];
 
 export const reelFrames: ReelFrame[] = REEL.map(({ id, tag, project }) => {
@@ -38,7 +37,7 @@ export const reelFrames: ReelFrame[] = REEL.map(({ id, tag, project }) => {
     title: p.title,
     tag,
     year: p.year,
-    href: id === "cricket-broadcast" ? "/work/cricket-broadcast" : p.links[0]?.href ?? "#work",
+    href: p.links[0]?.href ?? (p.fullFilm ? `${projectPath(p)}#full-tour` : projectPath(p)),
     img: (id === "cricket-broadcast" || id === "magviz") && p.media ? p.media : `/showreel/${id}.webp`,
   };
 });
